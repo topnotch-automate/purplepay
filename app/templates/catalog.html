@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}PurplePay — Digital Products{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-2">Digital Products</h1>
+<p class="text-gray-600 mb-8">Mini-books and audio courses. Pay with MoMo, download instantly.</p>
+
+<div class="grid gap-6 sm:grid-cols-2">
+    {% for product in products %}
+    <article class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition">
+        <div class="p-6">
+            <span class="text-xs font-medium uppercase tracking-wide text-purple-600">
+                {{ product.product_type.value }}
+            </span>
+            <h2 class="text-xl font-semibold mt-1 mb-2">{{ product.title }}</h2>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-3">{{ product.description }}</p>
+            <div class="flex items-center justify-between">
+                <span class="text-2xl font-bold text-purple-700">GHS {{ "%.2f"|format(product.price_ghs) }}</span>
+                <a href="/products/{{ product.slug }}"
+                   class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                    View
+                </a>
+            </div>
+        </div>
+    </article>
+    {% else %}
+    <p class="text-gray-500">No products available yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

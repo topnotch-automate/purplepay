@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Admin — PurplePay{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Admin Dashboard</h1>
+
+<section class="mb-10">
+    <h2 class="text-lg font-semibold mb-3">Orders</h2>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm bg-white rounded-xl border border-gray-100">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="text-left p-3">Ref</th>
+                    <th class="text-left p-3">Product</th>
+                    <th class="text-left p-3">Phone</th>
+                    <th class="text-left p-3">Amount</th>
+                    <th class="text-left p-3">Status</th>
+                    <th class="text-left p-3">Attempts</th>
+                    <th class="text-left p-3">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr class="border-t border-gray-100">
+                    <td class="p-3 font-mono text-xs">{{ order.reference_code }}</td>
+                    <td class="p-3">{{ order.product.title }}</td>
+                    <td class="p-3">{{ order.customer_phone }}</td>
+                    <td class="p-3">GHS {{ "%.2f"|format(order.expected_amount) }}</td>
+                    <td class="p-3">
+                        <span class="px-2 py-1 rounded text-xs font-medium
+                            {% if order.status.value == 'paid' %}bg-green-100 text-green-800
+                            {% elif order.status.value == 'pending' %}bg-yellow-100 text-yellow-800
+                            {% elif order.status.value == 'locked' %}bg-red-100 text-red-800
+                            {% else %}bg-gray-100 text-gray-800{% endif %}">
+                            {{ order.status.value }}
+                        </span>
+                    </td>
+                    <td class="p-3">{{ order.verification_attempts }}</td>
+                    <td class="p-3">
+                        {% if order.status.value != 'paid' %}
+                        <form method="post" action="/admin/orders/{{ order.id }}/fulfill" class="inline">
+                            <button type="submit" class="text-purple-600 hover:underline text-xs">
+                                Manual fulfill
+                            </button>
+                        </form>
+                        {% else %}
+                        <a href="/download/{{ order.download_token }}" class="text-purple-600 hover:underline text-xs">
+                            Download link
+                        </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2 class="text-lg font-semibold mb-3">Recent SMS Events</h2>
+    <div class="space-y-3">
+        {% for event in sms_events %}
+        <div class="bg-white border border-gray-100 rounded-lg p-4 text-sm">
+            <div class="flex justify-between mb-1">
+                <span class="font-medium">{{ event.match_result }}</span>
+                <span class="text-gray-400 text-xs">{{ event.received_at.strftime('%Y-%m-%d %H:%M') }}</span>
+            </div>
+            <p class="text-gray-600 text-xs font-mono break-all">{{ event.raw_body[:200] }}{% if event.raw_body|length > 200 %}...{% endif %}</p>
+            {% if event.parsed_reference %}
+            <p class="text-xs mt-1">
+                Ref: {{ event.parsed_reference }} · Amount: {{ event.parsed_amount }}
+                {% if event.parsed_sender_phone %} · From: {{ event.parsed_sender_phone }}{% endif %}
+            </p>
+            {% endif %}
+        </div>
+        {% else %}
+        <p class="text-gray-500 text-sm">No SMS events yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

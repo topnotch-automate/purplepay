@@ -1,0 +1,158 @@
+
+<style>
+    .zone{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:12px;background:var(--color-background-secondary);}
+    .z-c{border-left:3px solid var(--color-border-info);}
+    .z-s{border-left:3px solid #7F77DD;}
+    .z-m{border-left:3px solid var(--color-border-warning);}
+    .zl{font-size:11px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 8px;}
+    .zl-c{color:var(--color-text-info);}
+    .zl-s{color:#534AB7;}
+    .zl-m{color:var(--color-text-warning);}
+    .cmp{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:7px 10px;}
+    .ct{font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0 0 2px;}
+    .cs{font-size:11px;color:var(--color-text-secondary);margin:0;line-height:1.4;}
+    .sc{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px;display:flex;gap:10px;align-items:flex-start;}
+    .sn{width:22px;height:22px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;color:var(--color-text-secondary);}
+    .stl{font-size:13px;font-weight:500;color:var(--color-text-primary);margin:0 0 3px;}
+    .sd{font-size:11px;color:var(--color-text-secondary);margin:0;line-height:1.5;}
+    .tag{display:inline;font-size:10px;font-weight:500;padding:1px 5px;border-radius:3px;font-family:var(--font-mono);}
+    .ti{background:var(--color-background-info);color:var(--color-text-info);}
+    .tw{background:var(--color-background-warning);color:var(--color-text-warning);}
+    .tok{background:var(--color-background-success);color:var(--color-text-success);}
+    .td{background:var(--color-background-danger);color:var(--color-text-danger);}
+    @media(prefers-color-scheme:dark){.zl-s{color:#AFA9EC;}.z-s{border-left-color:#AFA9EC;}}
+    </style>
+    
+    <h2 class="sr-only">Lifeward e-commerce system architecture and purchase flow</h2>
+    
+    <p style="font-size:11px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.06em;text-transform:uppercase;margin:0.5rem 0 10px;">System architecture</p>
+    
+    <div style="display:grid;grid-template-columns:152px 1fr;gap:10px;margin-bottom:10px;">
+      <div class="zone z-c">
+        <p class="zl zl-c">Client</p>
+        <div class="cmp" style="margin-bottom:6px;border-top:2px solid var(--color-border-info);">
+          <p class="ct">Browser</p>
+          <p class="cs">Shop · check status · download</p>
+        </div>
+        <div style="text-align:center;font-size:11px;color:var(--color-text-secondary);padding:4px 0;line-height:1.6;">↓<br>MTN MoMo P2P<br>(to Albert's number)</div>
+        <div class="cmp" style="border-top:2px solid var(--color-border-info);">
+          <p class="ct">Client's phone</p>
+          <p class="cs">Receives download SMS</p>
+        </div>
+      </div>
+    
+      <div class="zone z-s">
+        <p class="zl zl-s">Lifeward Platform</p>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:-4px 0 10px;">Next.js · Node.js · SQLite</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+          <div class="cmp" style="border-top:2px solid var(--color-border-info);">
+            <p class="ct">Frontend</p>
+            <p class="cs">Product pages · status polling · download</p>
+          </div>
+          <div class="cmp" style="border-top:2px solid var(--color-border-info);">
+            <p class="ct">API routes</p>
+            <p class="cs">Orders · SMS webhook · download</p>
+          </div>
+          <div class="cmp" style="border-top:2px solid var(--color-border-success);">
+            <p class="ct">SMS notifier</p>
+            <p class="cs">Sends download link to buyer</p>
+          </div>
+          <div class="cmp" style="border-top:2px solid var(--color-border-secondary);">
+            <p class="ct">SQLite DB</p>
+            <p class="cs">Orders · ref codes · status</p>
+          </div>
+          <div class="cmp" style="border-top:2px solid var(--color-border-secondary);">
+            <p class="ct">File store</p>
+            <p class="cs">Books · audio courses</p>
+          </div>
+          <div class="cmp" style="border-top:2px solid var(--color-border-secondary);">
+            <p class="ct">Admin view</p>
+            <p class="cs">Orders log · SMS log</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="display:grid;grid-template-columns:152px 1fr;gap:10px;margin-bottom:1.5rem;">
+      <div style="display:flex;align-items:center;justify-content:center;">
+        <p style="font-size:11px;color:var(--color-text-secondary);text-align:center;margin:0;line-height:1.8;">MTN<br>P2P SMS<br>↕</p>
+      </div>
+      <div class="zone z-m">
+        <p class="zl zl-m">SMS bridge · Albert's Android phone</p>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;">
+          <div class="cmp" style="border-top:2px solid var(--color-border-warning);flex:1;">
+            <p class="ct">Albert's phone</p>
+            <p class="cs">MoMo confirmation SMS lands here</p>
+          </div>
+          <span style="color:var(--color-text-tertiary);font-size:16px;">→</span>
+          <div class="cmp" style="border-top:2px solid var(--color-border-warning);flex:1.2;">
+            <p class="ct">SMS Gateway app</p>
+            <p class="cs">Android app · capcom6 · free · open-source</p>
+          </div>
+          <span style="color:var(--color-text-tertiary);font-size:16px;">→</span>
+          <code style="font-size:11px;color:var(--color-text-secondary);padding:4px 8px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:4px;white-space:nowrap;font-family:var(--font-mono);">/api/sms</code>
+        </div>
+      </div>
+    </div>
+    
+    <p style="font-size:11px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 10px;">Purchase flow</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+    
+      <div class="sc">
+        <div class="sn">1</div>
+        <div>
+          <p class="stl">Browse + select</p>
+          <p class="sd">Client visits the site, picks a product, enters their phone number to receive the download link.</p>
+        </div>
+      </div>
+    
+      <div class="sc">
+        <div class="sn">2</div>
+        <div>
+          <p class="stl">Ref code generated</p>
+          <p class="sd">Server creates <span class="tag ti">LW-X7K2P</span>, saves the order as <span class="tag tw">pending</span> with 24-hour expiry and the exact expected GHS amount.</p>
+        </div>
+      </div>
+    
+      <div class="sc">
+        <div class="sn">3</div>
+        <div>
+          <p class="stl">Client sends MoMo P2P</p>
+          <p class="sd">Opens MTN MoMo app → Send Money → Albert's number → exact amount → types ref code in the <em>reason</em> field → confirms with PIN.</p>
+        </div>
+      </div>
+    
+      <div class="sc">
+        <div class="sn">4</div>
+        <div>
+          <p class="stl">MTN confirms via SMS</p>
+          <p class="sd">Albert's phone receives: <em>"You received GHS 30 from 024XXXXXXX. Reason: LW-X7K2P. Balance: GHS XX"</em></p>
+        </div>
+      </div>
+    
+      <div class="sc">
+        <div class="sn">5</div>
+        <div>
+          <p class="stl">SMS forwarded to server</p>
+          <p class="sd">Gateway app POSTs full SMS text to <code style="font-size:10px;font-family:var(--font-mono);">/api/sms</code>. Server extracts ref code via regex. Fallback: matches by sender phone + amount if no code found.</p>
+        </div>
+      </div>
+    
+      <div class="sc">
+        <div class="sn">6</div>
+        <div>
+          <p class="stl">Payment validated</p>
+          <p class="sd">DB confirms code exists, is not expired, amount matches. Order marked <span class="tag tok">paid</span>. Unique one-time download token generated.</p>
+        </div>
+      </div>
+    
+      <div class="sc" style="grid-column:1/-1;">
+        <div class="sn">7</div>
+        <div>
+          <p class="stl">Download delivered</p>
+          <p class="sd">SMS with secure download link sent to buyer's phone (Africa's Talking API). Link also activates on-site for immediate access. Token expires 48 hrs · max 3 downloads. If 3 consecutive failed payment attempts → order <span class="tag td">blocked</span>, buyer prompted to contact Albert directly.</p>
+        </div>
+      </div>
+    
+    </div>
+    

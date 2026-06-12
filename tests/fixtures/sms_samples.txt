@@ -1,0 +1,3 @@
+Payment received for GHS 25.00 from KWAME MENSAH. Current Balance: GHS 500.00. Reference: PP-A7K9M2. Transaction ID: 76712833868. Fee charged: GHS 0.00
+MTN Mobile Money: You have received GHS 50.00 from AKOSUA BOATENG (233241234567) on 2025-06-05 at 10:30:00. Your new balance is GHS 550.00. Reference: PP-B3N8K4. Transaction ID: 88123456789.
+Payment received for GHS 100.00 from JOHN DOE. Current Balance: GHS 600.00. Transaction ID: 99112233445. Fee charged: GHS 0.00

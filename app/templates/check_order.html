@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Check Order — PurplePay{% endblock %}
+{% block content %}
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 max-w-lg mx-auto">
+    <h1 class="text-2xl font-bold mb-2">Check Your Order</h1>
+    <p class="text-gray-600 mb-6">
+        Already paid? Enter your phone number and payment reference to view your order status.
+    </p>
+
+    {% if error %}
+    <div class="bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 mb-4 text-sm">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="post" action="/orders/check" class="space-y-4">
+        <div>
+            <label for="customer_phone" class="block text-sm font-medium text-gray-700 mb-1">
+                Phone number used at checkout *
+            </label>
+            <input type="tel" id="customer_phone" name="customer_phone" required
+                   placeholder="e.g. 0241234567"
+                   class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+        </div>
+
+        <div>
+            <label for="reference_code" class="block text-sm font-medium text-gray-700 mb-1">
+                Payment reference code *
+            </label>
+            <input type="text" id="reference_code" name="reference_code" required
+                   placeholder="e.g. PP-A7K9M2"
+                   class="w-full border border-gray-300 rounded-lg px-4 py-2 font-mono uppercase focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+        </div>
+
+        <button type="submit"
+                class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-medium">
+            View Order Status
+        </button>
+    </form>
+</div>
+{% endblock %}

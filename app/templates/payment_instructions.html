@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Pay {{ order.reference_code }} — PurplePay{% endblock %}
+{% block content %}
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+    <h1 class="text-2xl font-bold mb-2">Complete Your Payment</h1>
+    <p class="text-gray-600 mb-6">{{ product.title }} — GHS {{ "%.2f"|format(order.expected_amount) }}</p>
+
+    <div class="bg-purple-50 border border-purple-200 rounded-xl p-6 mb-6 space-y-4">
+        <div>
+            <p class="text-sm text-gray-600">Send exactly</p>
+            <p class="text-3xl font-bold text-purple-800">GHS {{ "%.2f"|format(order.expected_amount) }}</p>
+        </div>
+        <div>
+            <p class="text-sm text-gray-600">To MoMo number</p>
+            <p class="text-xl font-semibold">{{ momo_number }}</p>
+            <p class="text-sm text-gray-500">{{ momo_name }}</p>
+        </div>
+        <div>
+            <p class="text-sm text-gray-600">Payment reference (required)</p>
+            <p class="text-2xl font-mono font-bold text-purple-800 tracking-wider">{{ order.reference_code }}</p>
+            <p class="text-xs text-red-600 mt-1 font-medium">
+                Enter this reference when sending MoMo. Without it, we cannot verify your payment.
+            </p>
+        </div>
+    </div>
+
+    <ol class="list-decimal list-inside text-sm text-gray-700 space-y-2 mb-6">
+        <li>Open your MoMo app or dial *170#</li>
+        <li>Send <strong>GHS {{ "%.2f"|format(order.expected_amount) }}</strong> to <strong>{{ momo_number }}</strong></li>
+        <li>Enter reference: <strong class="font-mono">{{ order.reference_code }}</strong></li>
+        <li>Click <strong>I've Paid</strong> below after sending</li>
+    </ol>
+
+    <button type="button" id="paid-btn"
+            onclick="startPaymentCheck()"
+            class="w-full mb-4 bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400 disabled:cursor-not-allowed text-white py-3 rounded-lg font-medium transition">
+        I've Paid
+    </button>
+
+    <div id="order-status"
+         hx-get="/orders/{{ order.reference_code }}/status"
+         hx-trigger="load, every 10s"
+         hx-swap="innerHTML">
+        <p class="text-gray-500 text-sm">Waiting for payment confirmation...</p>
+    </div>
+
+    <script>
+        function startPaymentCheck() {
+            const statusEl = document.getElementById('order-status');
+            const btn = document.getElementById('paid-btn');
+            btn.disabled = true;
+            btn.textContent = 'Checking your payment...';
+            statusEl.setAttribute('hx-trigger', 'load, every 3s for 120s');
+            htmx.process(statusEl);
+            htmx.trigger(statusEl, 'load');
+            statusEl.innerHTML = '<p class="text-purple-600 text-sm font-medium">Checking your payment now. This may take a minute...</p>';
+        }
+    </script>
+
+    <p class="text-xs text-gray-400 mt-6">
+        Order expires in {{ expiry_minutes }} minutes.
+        Expires at: {{ order.expires_at.strftime('%H:%M') }}.
+    </p>
+</div>
+{% endblock %}

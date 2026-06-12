@@ -1,0 +1,13 @@
+.env
+*.db
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+storage/products/*
+!storage/products/.gitkeep
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/

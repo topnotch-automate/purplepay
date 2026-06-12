@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PurplePay{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        purple: { 600: '#7c3aed', 700: '#6d28d9', 800: '#5b21b6' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-900">
+    <nav class="bg-purple-700 text-white shadow">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/" class="text-xl font-bold tracking-tight">PurplePay</a>
+            <div class="flex items-center gap-4 text-sm">
+                <a href="/orders/check" class="text-purple-200 hover:text-white">Check Order</a>
+                <span class="text-purple-300">Digital Products · Ghana</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="max-w-4xl mx-auto px-4 py-6 text-center text-sm text-gray-500">
+        Pay with MoMo · Instant digital delivery
+    </footer>
+</body>
+</html>
